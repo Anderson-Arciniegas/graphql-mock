@@ -1,0 +1,42 @@
+# Dominio de autenticacion: login con credenciales predefinidas, refresh de
+# tokens y consulta del usuario autenticado. Las demas operaciones (User,
+# Product) requieren enviar el accessToken como "Authorization: Bearer <token>".
+
+"""Usuario autenticado y sus permisos efectivos."""
+type AuthUser {
+  id: ID!
+  email: String!
+  name: String!
+  """Rol asignado: admin | admin-user | admin-products."""
+  role: String!
+  """Permisos efectivos del rol, en formato <dominio>:<accion>."""
+  permissions: [String!]!
+}
+
+"""Resultado de un login o refresh: par de tokens + datos del usuario."""
+type AuthPayload {
+  """Siempre 'Bearer'. Usalo como prefijo del header Authorization."""
+  tokenType: String!
+  accessToken: String!
+  refreshToken: String!
+  """Segundos de vigencia del accessToken."""
+  expiresIn: Int!
+  user: AuthUser!
+}
+
+input LoginInput {
+  email: String!
+  password: String!
+}
+
+extend type Query {
+  """Datos del usuario autenticado. Requiere Bearer token."""
+  me: AuthUser!
+}
+
+extend type Mutation {
+  """Inicia sesion con credenciales predefinidas y devuelve los tokens."""
+  login(input: LoginInput!): AuthPayload!
+  """Emite un nuevo par de tokens a partir de un refreshToken valido."""
+  refreshToken(refreshToken: String!): AuthPayload!
+}

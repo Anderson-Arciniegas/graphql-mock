@@ -1,0 +1,5 @@
+# Configuracion de pnpm (pnpm 11+ lee los ajustes desde aqui, no desde package.json).
+# allowBuilds: permite que estas dependencias ejecuten sus scripts de build/postinstall.
+# esbuild lo necesita tsx para transpilar TypeScript.
+allowBuilds:
+  esbuild: true

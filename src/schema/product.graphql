@@ -1,0 +1,44 @@
+# Dominio de ejemplo: Product.
+# Incluye una relacion `owner: User` para mostrar que las relaciones tambien
+# son consistentes (el mismo producto devuelve siempre el mismo owner).
+
+type Product {
+  id: ID!
+  name: String!
+  description: String!
+  price: Float!
+  currency: String!
+  inStock: Boolean!
+  stock: Int!
+  tags: [String!]!
+  owner: User!
+  createdAt: DateTime!
+}
+
+input CreateProductInput {
+  name: String!
+  price: Float!
+  stock: Int = 0
+}
+
+input UpdateProductInput {
+  name: String
+  price: Float
+  stock: Int
+}
+
+extend type Query {
+  """Requiere permiso product:read."""
+  product(id: ID!): Product
+  """Requiere permiso product:read."""
+  products(limit: Int = 10): [Product!]!
+}
+
+extend type Mutation {
+  """Requiere permiso product:create."""
+  createProduct(input: CreateProductInput!): Product!
+  """Requiere permiso product:update."""
+  updateProduct(id: ID!, input: UpdateProductInput!): Product!
+  """Requiere permiso product:delete."""
+  deleteProduct(id: ID!): Boolean!
+}

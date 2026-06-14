@@ -1,0 +1,15 @@
+# Esquema base. Define los tipos raiz (Query/Mutation) y los scalars comunes.
+# Cada dominio extiende Query/Mutation con `extend type` desde su propio archivo.
+
+"""Fecha y hora en formato ISO-8601 (ej: 2026-06-14T08:55:00.000Z)."""
+scalar DateTime
+
+type Query {
+  """Comprobacion rapida de que el servidor mock responde."""
+  health: String!
+}
+
+type Mutation {
+  """Operacion sin efecto, util para validar la conexion de mutations."""
+  ping: Boolean!
+}

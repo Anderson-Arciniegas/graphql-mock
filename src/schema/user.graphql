@@ -1,0 +1,48 @@
+# Dominio de ejemplo: User.
+# Demuestra como sumar tipos, queries y mutations al esquema base.
+
+type User {
+  id: ID!
+  name: String!
+  email: String!
+  role: UserRole!
+  avatarUrl: String!
+  bio: String!
+  isActive: Boolean!
+  createdAt: DateTime!
+}
+
+enum UserRole {
+  ADMIN
+  EDITOR
+  VIEWER
+}
+
+input CreateUserInput {
+  name: String!
+  email: String!
+  role: UserRole = VIEWER
+}
+
+input UpdateUserInput {
+  name: String
+  email: String
+  role: UserRole
+  isActive: Boolean
+}
+
+extend type Query {
+  """Devuelve un usuario por id (consistente: el mismo id => los mismos datos). Requiere permiso user:read."""
+  user(id: ID!): User
+  """Lista de usuarios mock. Requiere permiso user:read."""
+  users(limit: Int = 10): [User!]!
+}
+
+extend type Mutation {
+  """Requiere permiso user:create."""
+  createUser(input: CreateUserInput!): User!
+  """Requiere permiso user:update."""
+  updateUser(id: ID!, input: UpdateUserInput!): User!
+  """Requiere permiso user:delete."""
+  deleteUser(id: ID!): Boolean!
+}

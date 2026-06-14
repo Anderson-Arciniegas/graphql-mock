@@ -1,0 +1,32 @@
+{
+  "name": "graphql-mock-server",
+  "version": "1.0.0",
+  "description": "Servidor mock de GraphQL con GraphQL Yoga + GraphQL Tools Mocking (MockStore + Faker) y carga automatica de esquemas por dominio.",
+  "type": "module",
+  "packageManager": "pnpm@11.1.1",
+  "engines": {
+    "node": ">=20",
+    "pnpm": ">=10"
+  },
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "start": "tsx src/index.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@faker-js/faker": "^10.4.0",
+    "@graphql-tools/load-files": "^7.0.1",
+    "@graphql-tools/merge": "^9.1.9",
+    "@graphql-tools/mock": "^9.1.7",
+    "@graphql-tools/schema": "^10.0.33",
+    "@graphql-tools/utils": "^11.1.0",
+    "graphql": "^16.14.2",
+    "graphql-yoga": "^5.21.2",
+    "jose": "^6.2.3"
+  },
+  "devDependencies": {
+    "@types/node": "^25.9.3",
+    "tsx": "^4.22.4",
+    "typescript": "^5.7.0"
+  }
+}
